@@ -113,15 +113,15 @@ export struct MemoriesPage {
       }
 
       List({ space: 10 }) {
-        ForEach(this.filteredEvents(), (item: MemoryItem) => {
+        Repeat<MemoryItem>(this.filteredEvents()).each((row: RepeatItem<MemoryItem>) => {
           ListItem() {
-            EventCard({ item: item });
+            EventCard({ item: row.item });
           }
           .onClick(() => {
-            AppStorage.Set<number>('selectedId', item.id);
-            router.push({ uri: 'pages/EventDetail', params: { id: item.id } });
+            AppStorage.Set<number>('selectedId', row.item.id);
+            router.push({ uri: 'pages/EventDetail', params: { id: row.item.id } });
           });
-        })
+        }).virtualScroll()
       }
       .edgeEffect(EdgeEffect.None)
       .width('100%')

@@ -132,11 +132,11 @@ export struct HomePage {
 
       // 列表区
       List({ space: 10 }) {
-        ForEach(this.getEventsSortedByDaysUntil(), (item: MemoryItem) => {
+        Repeat<MemoryItem>(this.getEventsSortedByDaysUntil()).each((row: RepeatItem<MemoryItem>) => {
           ListItem() {
-            EventCard({ item: item });
+            EventCard({ item: row.item });
           }
-        })
+        }).virtualScroll()
       }
       .edgeEffect(EdgeEffect.None)
       .layoutWeight(1)

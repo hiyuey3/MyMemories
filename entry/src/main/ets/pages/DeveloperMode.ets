@@ -176,10 +176,10 @@ export struct ManageMemories {
 
       // List of events (cards)
       List({ space: 10 }) {
-        ForEach(this.events, (item: MemoryItem) => {
+        Repeat<MemoryItem>(this.events).each((row: RepeatItem<MemoryItem>) => {
           ListItem() {
             EventCard({
-              item: item,
+              item: row.item,
               deleteTargetId: $deleteTargetId,
               onEdit: (item: MemoryItem) => this.onEdit(item),
               onDelete: (id: number) => this.onDelete(id),
@@ -187,7 +187,7 @@ export struct ManageMemories {
               onPerformDelete: () => this.performDelete()
             })
           }
-        })
+        }).virtualScroll()
       }
       .padding({ left: 16, right: 16, bottom: 16 })
       .width('100%')
